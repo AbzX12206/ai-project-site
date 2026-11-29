@@ -1,30 +1,45 @@
+import { useEffect } from 'react';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header';
-import Hero from './components/Hero';
-import Architecture from './components/Architecture';
-import Topologies from './components/Topologies';
-import Workbench from './components/Workbench';
-import DataQuality from './components/DataQuality';
-import Governance from './components/Governance';
 import Footer from './components/Footer';
-import { usePersistentState } from './hooks/usePersistentState';
-import type { Topology } from './data/topologies';
+import Overview from './pages/Overview';
+import Architecture from './pages/Architecture';
+import Topologies from './pages/Topologies';
+import Workbench from './pages/Workbench';
+import DataEtl from './pages/DataEtl';
+import Governance from './pages/Governance';
+import NotFound from './pages/NotFound';
+import { SessionProvider } from './state/session';
 
-const isTopo = (v: unknown): v is Topology['id'] => v === 'A' || v === 'B' || v === 'C';
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  }, [pathname]);
+  return null;
+}
 
 export default function App() {
-  const [topology, setTopology] = usePersistentState<Topology['id']>('qazai.topology', 'A', isTopo);
   return (
-    <>
-      <Header />
-      <main id="main">
-        <Hero />
-        <Architecture />
-        <Topologies active={topology} setActive={setTopology} />
-        <Workbench />
-        <DataQuality />
-        <Governance topology={topology} />
-      </main>
-      <Footer />
-    </>
+    <BrowserRouter>
+      <SessionProvider>
+        <ScrollToTop />
+        <div className="flex min-h-screen flex-col">
+          <Header />
+          <main id="main" className="flex-1">
+            <Routes>
+              <Route path="/" element={<Overview />} />
+              <Route path="/architecture" element={<Architecture />} />
+              <Route path="/topologies" element={<Topologies />} />
+              <Route path="/workbench" element={<Workbench />} />
+              <Route path="/data-etl" element={<DataEtl />} />
+              <Route path="/governance" element={<Governance />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </main>
+          <Footer />
+        </div>
+      </SessionProvider>
+    </BrowserRouter>
   );
 }

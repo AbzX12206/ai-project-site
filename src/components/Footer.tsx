@@ -1,49 +1,45 @@
-import { ArrowUp, CircleCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { ui } from '../i18n/ui';
-import { Logo, StatusBadge, sections } from './Header';
+import { pages } from '../routes';
+import { Mark, StatusDot } from './Header';
 
 export default function Footer() {
   const { t } = useI18n();
   const f = ui.footer;
   return (
-    <footer className="border-t border-slate-200 bg-ink-900 text-slate-300">
-      <div className="container-page grid gap-8 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2.5">
-            <Logo />
-            <span className="font-mono text-[15px] font-bold text-white">QAZAI OPS</span>
+    <footer className="mt-auto bg-ink text-[#C9C7C1]">
+      <div className="wrap grid gap-10 py-14 md:grid-cols-12">
+        <div className="md:col-span-5">
+          <div className="flex items-center gap-2.5 text-canvas">
+            <Mark />
+            <span className="font-mono text-[14px] font-bold">QAZAI OPS</span>
           </div>
-          <p className="mt-3 max-w-md text-[13px] leading-relaxed text-slate-400">{t(f.about)}</p>
-          <StatusBadge className="mt-4 !border-emerald-800 !bg-emerald-950/40 !text-emerald-300" />
+          <p className="mt-4 max-w-md text-[13.5px] leading-relaxed text-[#A3A19B]">{t(f.about)}</p>
+          <StatusDot className="mt-5 !text-[#A3A19B]" />
         </div>
-        <nav aria-label={t(f.sections)}>
-          <div className="font-mono text-[11px] uppercase tracking-wider text-slate-500">{t(f.sections)}</div>
-          <ul className="mt-3 space-y-2 text-[13px]">
-            {sections.map((s, i) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`} className="hover:text-white">
-                  <span className="mr-2 font-mono text-[11px] text-slate-500">0{i + 1}</span>
-                  {t(s.label)}
-                </a>
+        <nav className="md:col-span-4" aria-label={t(f.sections)}>
+          <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#7D7B75]">{t(f.sections)}</div>
+          <ul className="mt-4 space-y-2.5 text-[13.5px]">
+            <li><Link to="/" className="hover:text-canvas"><span className="mr-3 font-mono text-[11px] text-[#7D7B75]">00</span>{t(ui.nav.overview)}</Link></li>
+            {pages.map((p) => (
+              <li key={p.key}>
+                <Link to={p.path} className="hover:text-canvas"><span className="mr-3 font-mono text-[11px] text-[#7D7B75]">{p.index}</span>{t(p.name)}</Link>
               </li>
             ))}
           </ul>
         </nav>
-        <div>
-          <div className="font-mono text-[11px] uppercase tracking-wider text-slate-500">{t(f.principles)}</div>
-          <ul className="mt-3 space-y-2 text-[13px]">
+        <div className="md:col-span-3">
+          <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#7D7B75]">{t(f.principles)}</div>
+          <ul className="mt-4 space-y-2.5 text-[13.5px]">
             {[f.p1, f.p2, f.p3].map((p, i) => (
-              <li key={i} className="flex items-center gap-2"><CircleCheck size={14} className="text-emerald-400" aria-hidden />{t(p)}</li>
+              <li key={i} className="flex gap-3"><span className="font-mono text-[11px] text-[#5FA592]">—</span>{t(p)}</li>
             ))}
           </ul>
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="container-page flex flex-col gap-3 py-5 text-[12px] text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-          <span>© 2026 QAZAI OPS · AI SYSTEM HUB · {t(f.rights)}</span>
-          <a href="#top" className="inline-flex items-center gap-1 hover:text-white"><ArrowUp size={14} aria-hidden />{t(f.toTop)}</a>
-        </div>
+        <div className="wrap py-5 text-[12px] text-[#7D7B75]">© 2026 QAZAI OPS · AI SYSTEM HUB · {t(f.rights)}</div>
       </div>
     </footer>
   );

@@ -1,5 +1,5 @@
 /* QAZAI OPS offline cache: network-first for navigations, cache-first for hashed assets. */
-const CACHE = 'qazai-ops-v2.6';
+const CACHE = 'qazai-ops-v2.7';
 const CORE = ['/', '/index.html', '/favicon.svg'];
 
 self.addEventListener('install', (e) => {
