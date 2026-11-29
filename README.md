@@ -1,4 +1,4 @@
-# QAZAI OPS — Applied AI & ML Integration Platform
+# QazAI Ops — Applied AI & ML Integration Platform
 
 A static, bilingual (**KZ** default / **RU**) engineering workbench for the AI/ML lifecycle: architecture, deployment topologies, metric calculation, ETL data-quality validation and Responsible-AI audit. Everything runs in the browser, with no server runtime and no environment variables.
 

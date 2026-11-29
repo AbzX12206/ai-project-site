@@ -4,16 +4,7 @@ import { Menu, X } from 'lucide-react';
 import { useI18n, type Lang } from '../i18n';
 import { ui } from '../i18n/ui';
 import { pages } from '../routes';
-
-export function Mark({ className = 'h-7 w-7' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 28 28" className={`shrink-0 ${className}`} aria-hidden>
-      <rect x="0.5" y="0.5" width="27" height="27" fill="none" stroke="currentColor" />
-      <path d="M7 20V8h3l4 6.5L18 8h3v12h-2.6v-7.2L15 18.5h-2l-3.4-5.7V20z" fill="currentColor" />
-      <rect x="21" y="3" width="4" height="4" fill="#0F5C4C" />
-    </svg>
-  );
-}
+import { BrandLockup } from './Brand';
 
 export function LangSwitch() {
   const { lang, setLang, t } = useI18n();
@@ -65,9 +56,8 @@ export default function Header() {
         {t(ui.skipToContent)}
       </a>
       <div className="wrap flex h-14 items-center gap-6">
-        <Link to="/" className="flex shrink-0 items-center gap-2.5 text-ink">
-          <Mark />
-          <span className="whitespace-nowrap font-mono text-[14px] font-bold tracking-tight">QAZAI&nbsp;OPS</span>
+        <Link to="/" className="shrink-0" aria-label="QazAI Ops">
+          <BrandLockup />
         </Link>
 
         <nav className="hidden h-full items-center lg:flex" aria-label="Primary">

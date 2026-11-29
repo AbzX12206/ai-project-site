@@ -3,7 +3,7 @@
   "private": true,
   "version": "2.6.0",
   "type": "module",
-  "description": "QAZAI OPS — Applied AI & ML Integration Platform (KZ/RU static web workbench)",
+  "description": "QazAI Ops — Applied AI & ML Integration Platform (KZ/RU static web workbench)",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

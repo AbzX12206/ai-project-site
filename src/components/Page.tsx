@@ -7,7 +7,7 @@ import { pageByKey, type RouteKey } from '../routes';
 
 export function useTitle(title: string) {
   useEffect(() => {
-    document.title = `${title} · QAZAI OPS`;
+    document.title = `${title} · QazAI Ops`;
   }, [title]);
 }
 

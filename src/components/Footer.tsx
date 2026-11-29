@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { ui } from '../i18n/ui';
 import { pages } from '../routes';
-import { Mark, StatusDot } from './Header';
+import { StatusDot } from './Header';
+import { BrandLockup } from './Brand';
 
 export default function Footer() {
   const { t } = useI18n();
@@ -11,10 +12,7 @@ export default function Footer() {
     <footer className="mt-auto bg-ink text-[#C9C7C1]">
       <div className="wrap grid gap-10 py-14 md:grid-cols-12">
         <div className="md:col-span-5">
-          <div className="flex items-center gap-2.5 text-canvas">
-            <Mark />
-            <span className="font-mono text-[14px] font-bold">QAZAI OPS</span>
-          </div>
+          <BrandLockup tone="dark" />
           <p className="mt-4 max-w-md text-[13.5px] leading-relaxed text-[#A3A19B]">{t(f.about)}</p>
           <StatusDot className="mt-5 !text-[#A3A19B]" />
         </div>
@@ -39,7 +37,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="wrap py-5 text-[12px] text-[#7D7B75]">© 2026 QAZAI OPS · AI SYSTEM HUB · {t(f.rights)}</div>
+        <div className="wrap py-5 text-[12px] text-[#7D7B75]">© 2026 QazAI Ops · AI System Hub · {t(f.rights)}</div>
       </div>
     </footer>
   );
