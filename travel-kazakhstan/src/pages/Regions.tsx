@@ -6,6 +6,7 @@ import { regions, regionById, type RegionId } from '../data/regions';
 import { destinations, destById } from '../data/destinations';
 import { tours } from '../data/tours';
 import { hotels } from '../data/hotels';
+import { motion } from 'framer-motion';
 import KazMap from '../components/KazMap';
 import Img from '../components/Img';
 import DestinationDrawer from '../components/DestinationDrawer';
@@ -52,17 +53,17 @@ export default function Regions() {
           </div>
         </aside>
 
-        <article key={sel} className="fade-in min-w-0 lg:col-span-7" aria-live="polite">
+        <motion.article key={sel} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ type: 'spring', stiffness: 220, damping: 28 }} className="min-w-0 lg:col-span-7" aria-live="polite">
           <p className="eyebrow">{t(r.tagline)}</p>
           <h2 className="display mt-2 text-[40px] leading-tight sm:text-[52px]">{t(r.name)}</h2>
-          {dests[0] && <Img id={dests[0].photo} alt={t(r.name)} className="mt-6 aspect-[16/9] w-full rounded-2xl" sizes="(min-width: 1024px) 55vw, 100vw" />}
+          {dests[0] && <Img id={dests[0].photo} alt={t(r.name)} className="mt-6 aspect-[16/9] w-full rounded-2xl border border-line" sizes="(min-width: 1024px) 55vw, 100vw" />}
 
           <h3 className="eyebrow-muted mt-8">{t(g.overview)}</h3>
           <p className="mt-2 text-[16px] leading-[1.7] text-ink-2">{t(r.overview)}</p>
 
-          <dl className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+          <dl className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line backdrop-blur-xl sm:grid-cols-2">
             {([[Plane, g.access, r.access], [Clock, g.duration, r.duration], [Sun, ui.season, r.season], [Mountain, ui.home.climate, r.terrain]] as const).map(([Icon, k, v], i) => (
-              <div key={i} className="bg-white p-5">
+              <div key={i} className="bg-surface p-5">
                 <dt className="flex items-center gap-2 text-[11.5px] font-semibold uppercase tracking-wider text-ink-3"><Icon size={14} className="text-teal" aria-hidden />{t(k)}</dt>
                 <dd className="mt-1.5 text-[14px] font-medium leading-snug text-ink">{t(v)}</dd>
               </div>
@@ -99,7 +100,7 @@ export default function Regions() {
               <ul className="mt-3 space-y-2.5">
                 {regionHotels.length ? regionHotels.map((h) => (
                   <li key={h.id}>
-                    <Link to={`/hotels?region=${h.region}`} className="flex items-center justify-between gap-3 rounded-xl border border-line bg-white p-3.5 hover:border-teal">
+                    <Link to={`/hotels?region=${h.region}`} className="flex items-center justify-between gap-3 rounded-xl border border-line bg-surface p-3.5 hover:border-teal">
                       <span className="min-w-0">
                         <span className="block truncate text-[14px] font-semibold">{t(h.name)}</span>
                         <span className="block truncate text-[12.5px] text-ink-3">{t(h.place)}</span>
@@ -111,7 +112,7 @@ export default function Regions() {
               </ul>
             </section>
           </div>
-        </article>
+        </motion.article>
       </div>
 
       <CrossLinks links={[

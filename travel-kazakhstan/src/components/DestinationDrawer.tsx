@@ -20,7 +20,7 @@ export default function DestinationDrawer({ d, onClose }: { d: Destination; onCl
     <Drawer onClose={onClose} label={t(d.name)}>
       <div className="relative">
         <Img id={d.photo} alt={t(d.name)} className="aspect-[16/10] w-full" sizes="640px" priority />
-        {p && <a href={p.page} target="_blank" rel="noreferrer" className="absolute bottom-2 right-3 rounded bg-ink/60 px-2 py-0.5 text-[10.5px] text-white/90 hover:text-white">{t(ui.photoCredit)}: {p.author} · {p.license}</a>}
+        {p && <a href={p.page} target="_blank" rel="noreferrer" className="absolute bottom-2 right-3 rounded bg-night/60 px-2 py-0.5 text-[10.5px] text-white/90 hover:text-white">{t(ui.photoCredit)}: {p.author} · {p.license}</a>}
       </div>
       <div className="px-6 pb-12 pt-7 sm:px-9">
         <div className="flex flex-wrap gap-1.5">
@@ -32,9 +32,9 @@ export default function DestinationDrawer({ d, onClose }: { d: Destination; onCl
         <p className="mt-5 text-[15px] leading-[1.7] text-ink-2">{t(d.description)}</p>
 
         <dl className="mt-7 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3">
-          <div className="bg-white p-4"><dt className="flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-wider text-ink-3"><CalendarDays size={13} aria-hidden />{t(ui.season)}</dt><dd className="mt-1 text-[13.5px] font-medium">{t(d.season)}</dd></div>
-          <div className="bg-white p-4"><dt className="flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-wider text-ink-3"><Mountain size={13} aria-hidden />{t(ui.level)}</dt><dd className="mt-1 text-[13.5px] font-medium">{t(levels[d.level])}</dd></div>
-          <div className="bg-white p-4"><dt className="flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-wider text-ink-3"><Compass size={13} aria-hidden />{t(ui.coords)}</dt><dd className="mt-1 font-mono text-[12.5px]">≈ {fmtCoord(d.coords[0], 'N', 'S')}, {fmtCoord(d.coords[1], 'E', 'W')}</dd></div>
+          <div className="bg-surface p-4"><dt className="flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-wider text-ink-3"><CalendarDays size={13} aria-hidden />{t(ui.season)}</dt><dd className="mt-1 text-[13.5px] font-medium">{t(d.season)}</dd></div>
+          <div className="bg-surface p-4"><dt className="flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-wider text-ink-3"><Mountain size={13} aria-hidden />{t(ui.level)}</dt><dd className="mt-1 text-[13.5px] font-medium">{t(levels[d.level])}</dd></div>
+          <div className="bg-surface p-4"><dt className="flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-wider text-ink-3"><Compass size={13} aria-hidden />{t(ui.coords)}</dt><dd className="mt-1 font-mono text-[12.5px]">≈ {fmtCoord(d.coords[0], 'N', 'S')}, {fmtCoord(d.coords[1], 'E', 'W')}</dd></div>
         </dl>
 
         <h3 className="eyebrow mt-9">{t(ui.tips)}</h3>

@@ -2,7 +2,7 @@
 
 A bilingual (**KZ** default / **RU**) multi-page tourism portal, built for the *Coding* tier of a No-Code / Low-Code / Coding comparison.
 
-**Stack:** Vite · React 19 · TypeScript · react-router-dom 7 · Tailwind CSS 3 · lucide-react · self-hosted Inter and Noto Serif Display. Noto Serif Display includes the Cyrillic-ext glyphs that Kazakh needs: Ә Ғ Қ Ң Ө Ұ Ү Һ І.
+**Stack:** Vite · React 19 · TypeScript · react-router-dom 7 · Tailwind CSS 3 · framer-motion · lucide-react · self-hosted Inter and Noto Serif Display. Noto Serif Display includes the Cyrillic-ext glyphs that Kazakh needs: Ә Ғ Қ Ң Ө Ұ Ү Һ І.
 
 ```bash
 npm install
@@ -10,6 +10,25 @@ npm run dev       # local dev server
 npm run build     # type-check + static build into dist/
 npm run preview   # serve dist/
 ```
+
+## Visual & motion system
+- **Dark theme.** Obsidian canvas (`#0B0F14` / `#111720`) with frosted glass surfaces (`rgba(20,27,38,.72)` plus `backdrop-blur`) and white hairlines at 8% opacity.
+  - Accents: Caspian turquoise `#14B8A6` and steppe amber `#F59E0B`.
+  - Tokens live in `tailwind.config.js`. `color-scheme: dark` makes native selects, date pickers and scrollbars match.
+- **App-style chrome.**
+  - A glass header with a spring-animated active-route pill (shared `layoutId`).
+  - A 2px scroll-progress bar.
+  - A floating dock that appears on scroll, with quick search, the live comparison tray and scroll-to-top with a progress ring.
+- **Motion** (`src/components/Motion.tsx`, framer-motion, animating only `transform` and `opacity`):
+  - route crossfade and slide (`AnimatePresence mode="wait"`);
+  - `ScrollReveal` (`whileInView`, once, 15% visible);
+  - `Stagger` grids (0.06s cascade, replayed when filters change);
+  - a parallax hero with word-by-word headline entrance;
+  - `CountUp` counters on Home and About;
+  - a spring-animated map spotlight, radar pulses on the active pin, and animated flight arcs between Astana, Almaty, Aktau and Turkistan;
+  - photo zoom (1.06×, 500ms), turquoise border glow and spring press feedback on cards;
+  - spring drawers and modals over a blurred backdrop.
+- **Reduced motion.** `MotionConfig reducedMotion="user"`, CSS fallbacks, and the parallax, scroll-fade, flight dots and pin pulses switched off.
 
 ## Routes
 | Path | Page |

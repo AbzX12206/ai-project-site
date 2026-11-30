@@ -10,6 +10,7 @@ import { COMPARE_MAX, useSession } from '../state/session';
 import Img from '../components/Img';
 import { Modal } from '../components/Overlay';
 import { Rating, TourMeta } from '../components/Cards';
+import { Stagger, StaggerItem } from '../components/Motion';
 import { CrossLinks, PageHead } from '../components/Page';
 
 type Dur = '' | '1-2' | '3-5' | '6+';
@@ -45,7 +46,7 @@ function TourDetail({ tour, onClose }: { tour: Tour; onClose: () => void }) {
         <h3 className="eyebrow-muted mt-8">{t(tt.included)}</h3>
         <dl className="mt-3 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
           {([[tt.meals, tour.includes.meals], [tt.transport, tour.includes.transport], [tt.stay, tour.includes.stay], [tt.guide, tour.includes.guide]] as const).map(([k, v], i) => (
-            <div key={i} className="bg-white px-4 py-3"><dt className="text-[11.5px] font-semibold uppercase tracking-wider text-ink-3">{t(k)}</dt><dd className="mt-0.5 text-[14px] font-medium">{t(v)}</dd></div>
+            <div key={i} className="bg-surface px-4 py-3"><dt className="text-[11.5px] font-semibold uppercase tracking-wider text-ink-3">{t(k)}</dt><dd className="mt-0.5 text-[14px] font-medium">{t(v)}</dd></div>
           ))}
         </dl>
 
@@ -175,7 +176,7 @@ export default function Tours() {
     <>
       <PageHead title={ui.pageTitle.tours} lead={t(tt.lead)} />
       <div className="wrap mt-8">
-        <div className="grid gap-3 rounded-2xl border border-line bg-white p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-6">
+        <div className="glass grid gap-3 rounded-2xl p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-6">
           <Select label={t(ui.region)} value={region} onChange={(v) => set({ region: v || null })} options={[{ v: '', l: t(ui.home.anyRegion) }, ...regions.map((r) => ({ v: r.id, l: t(r.name) }))]} />
           <Select label={t(tt.duration)} value={dur} onChange={(v) => set({ dur: v || null })} options={[{ v: '', l: t(ui.all) }, { v: '1-2', l: t(tt.d12) }, { v: '3-5', l: t(tt.d35) }, { v: '6+', l: t(tt.d6) }]} />
           <Select label={t(tt.price)} value={price} onChange={(v) => set({ price: v || null })} options={[{ v: '', l: t(tt.pAny) }, { v: 'p1', l: t(tt.p1) }, { v: 'p2', l: t(tt.p2) }, { v: 'p3', l: t(tt.p3) }]} />
@@ -192,13 +193,13 @@ export default function Tours() {
         {list.length === 0 ? (
           <p className="mt-6 rounded-2xl border border-dashed border-line-strong p-10 text-center text-ink-3">{t(ui.nothing)}</p>
         ) : (
-          <ul className="mt-4 space-y-4">
+          <Stagger as="ul" key={`${region}-${dur}-${price}-${type}-${month}-${sort}`} amount={0.02} className="mt-4 space-y-4">
             {list.map((x) => {
               const inCmp = compare.includes(x.id);
               return (
-                <li key={x.id} className="card grid overflow-hidden md:grid-cols-[minmax(0,320px)_1fr]">
-                  <button type="button" onClick={() => set({ open: x.id }, false)} className="block" aria-label={t(x.title)}>
-                    <Img id={x.photo} alt={t(x.title)} className="aspect-[16/10] h-full w-full md:aspect-auto" sizes="(min-width: 768px) 320px, 100vw" />
+                <StaggerItem as="li" key={x.id} className="card card-hover group grid overflow-hidden md:grid-cols-[minmax(0,320px)_1fr]">
+                  <button type="button" onClick={() => set({ open: x.id }, false)} className="block overflow-hidden" aria-label={t(x.title)}>
+                    <Img id={x.photo} alt={t(x.title)} className="aspect-[16/10] h-full w-full group-hover:scale-[1.06] md:aspect-auto" sizes="(min-width: 768px) 320px, 100vw" />
                   </button>
                   <div className="flex min-w-0 flex-col p-5 sm:p-6">
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -225,10 +226,10 @@ export default function Tours() {
                       </div>
                     </div>
                   </div>
-                </li>
+                </StaggerItem>
               );
             })}
-          </ul>
+          </Stagger>
         )}
       </div>
 
@@ -239,7 +240,7 @@ export default function Tours() {
 
       {/* Compare bar */}
       {compare.length > 0 && (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 shadow-[0_-10px_30px_-15px_rgba(20,24,31,.3)] backdrop-blur">
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface-solid/85 shadow-float backdrop-blur-xl">
           <div className="wrap flex flex-wrap items-center gap-3 py-3">
             <span className="text-[13px] font-semibold text-ink">{t(tt.compareBar)} · {compare.length}/{COMPARE_MAX}</span>
             <div className="flex min-w-0 flex-1 flex-wrap gap-1.5">

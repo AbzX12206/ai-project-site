@@ -9,7 +9,7 @@ export default function Footer() {
   const f = ui.footer;
   const [explore, company] = [nav.slice(1, 6), nav.slice(6)];
   return (
-    <footer className="mt-auto bg-ink text-[#C9C5BD]">
+    <footer className="mt-auto border-t border-line bg-night text-[#C9C5BD]">
       <div className="wrap grid gap-10 py-14 md:grid-cols-12">
         <div className="md:col-span-5">
           <Lockup tone="dark" />

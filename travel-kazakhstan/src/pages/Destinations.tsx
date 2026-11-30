@@ -5,6 +5,7 @@ import { regions, type RegionId } from '../data/regions';
 import { categories, destinations, destById, type Category } from '../data/destinations';
 import { DestinationCard } from '../components/Cards';
 import DestinationDrawer from '../components/DestinationDrawer';
+import { Stagger, StaggerItem } from '../components/Motion';
 import { CrossLinks, PageHead } from '../components/Page';
 
 export default function Destinations() {
@@ -24,7 +25,7 @@ export default function Destinations() {
     <>
       <PageHead title={ui.pageTitle.destinations} lead={t(ui.dest.lead)} />
       <div className="wrap mt-8">
-        <div className="space-y-4 rounded-2xl border border-line bg-white p-4 sm:p-5">
+        <div className="glass space-y-4 rounded-2xl p-4 sm:p-5">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-4">
             <span className="w-24 shrink-0 pt-1.5 text-[12px] font-semibold uppercase tracking-wider text-ink-3">{t(ui.category)}</span>
             <div className="flex flex-wrap gap-2">
@@ -53,9 +54,9 @@ export default function Destinations() {
         {list.length === 0 ? (
           <p className="mt-10 rounded-2xl border border-dashed border-line-strong p-10 text-center text-ink-3">{t(ui.nothing)}</p>
         ) : (
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {list.map((d) => <DestinationCard key={d.id} d={d} onOpen={() => set('d', d.id, false)} />)}
-          </div>
+          <Stagger key={`${region}-${cat}`} amount={0.02} className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {list.map((d) => <StaggerItem key={d.id}><DestinationCard d={d} onOpen={() => set('d', d.id, false)} /></StaggerItem>)}
+          </Stagger>
         )}
       </div>
 

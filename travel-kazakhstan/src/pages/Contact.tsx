@@ -4,6 +4,7 @@ import { useI18n } from '../i18n';
 import { ui } from '../i18n/ui';
 import { faq, offices } from '../data/contact';
 import KazMap from '../components/KazMap';
+import { ScrollReveal } from '../components/Motion';
 import { CrossLinks, PageHead } from '../components/Page';
 
 type F = { name: string; email: string; phone: string; topic: string; message: string };
@@ -49,12 +50,12 @@ export default function Contact() {
     <>
       <PageHead title={ui.pageTitle.contact} lead={t(c.lead)} />
 
-      <section className="wrap mt-12 grid gap-8 lg:grid-cols-12" aria-labelledby="offices-title">
+      <ScrollReveal as="section" className="wrap mt-12 grid gap-8 lg:grid-cols-12" aria-labelledby="offices-title">
         <h2 id="offices-title" className="sr-only">{t(c.offices)}</h2>
         <div className="grid gap-4 lg:col-span-5">
           {offices.map((o) => (
             <button key={o.id} type="button" onClick={() => setOffice(o.id)} aria-pressed={office === o.id}
-              className={`rounded-2xl border p-5 text-left transition-colors ${office === o.id ? 'border-teal bg-white shadow-[0_0_0_1px_#0E5A58]' : 'border-line bg-white hover:border-line-strong'}`}>
+              className={`rounded-2xl border p-5 text-left backdrop-blur-xl transition-[border-color,box-shadow] duration-300 ${office === o.id ? 'border-teal/60 bg-surface shadow-glow' : 'border-line bg-surface hover:border-teal/40'}`}>
               <h3 className="font-serif text-[20px] font-medium">{t(o.title)}</h3>
               <ul className="mt-3 space-y-1.5 text-[13.5px] text-ink-2">
                 <li className="flex gap-2"><MapPin size={15} className="mt-0.5 shrink-0 text-teal" aria-hidden /><span><span className="sr-only">{t(c.address)}: </span>{t(o.address)}</span></li>
@@ -66,18 +67,18 @@ export default function Contact() {
           ))}
         </div>
         <div className="lg:col-span-7">
-          <div className="relative overflow-hidden rounded-3xl border border-line bg-white p-4 sm:p-8">
+          <div className="glass relative overflow-hidden rounded-3xl p-4 sm:p-8">
             <p className="eyebrow">{t(c.offices)}</p>
-            <KazMap className="mt-4" showDestinations={false} selected={offices.find((o) => o.id === office)!.region}
+            <KazMap className="mt-4" showDestinations={false} showRoutes={false} selected={offices.find((o) => o.id === office)!.region}
               onSelect={(r) => { const o = offices.find((x) => x.region === r); if (o) setOffice(o.id); }}
               onPin={(id) => setOffice(id)} activePin={office}
               extraPins={offices.map((o) => ({ id: o.id, lat: o.lat, lon: o.lon, label: t(o.title), region: o.region }))} />
             <p className="mt-4 text-[14px] font-semibold">{t(offices.find((o) => o.id === office)!.address)}</p>
           </div>
         </div>
-      </section>
+      </ScrollReveal>
 
-      <section className="wrap mt-20 grid gap-12 lg:grid-cols-12" aria-labelledby="form-title">
+      <ScrollReveal as="section" className="wrap mt-20 grid gap-12 lg:grid-cols-12" aria-labelledby="form-title">
         <div className="lg:col-span-7">
           <h2 id="form-title" className="display text-[32px]">{t(c.formTitle)}</h2>
           {sent ? (
@@ -134,7 +135,7 @@ export default function Contact() {
             ))}
           </div>
         </div>
-      </section>
+      </ScrollReveal>
 
       <CrossLinks links={[
         { to: '/tours', eyebrow: ui.nav.tours, title: ui.pageTitle.tours },

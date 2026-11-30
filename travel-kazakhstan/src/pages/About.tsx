@@ -5,6 +5,7 @@ import { regions } from '../data/regions';
 import { tours } from '../data/tours';
 import { photos } from '../data/photos';
 import Img from '../components/Img';
+import { CountUp, ScrollReveal } from '../components/Motion';
 import { CrossLinks, PageHead } from '../components/Page';
 
 export default function About() {
@@ -17,7 +18,7 @@ export default function About() {
     <>
       <PageHead title={ui.pageTitle.about} lead={t(a.lead)} />
 
-      <section className="wrap mt-14 grid gap-10 lg:grid-cols-12">
+      <ScrollReveal as="section" className="wrap mt-14 grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Img id="yurt" alt="" className="aspect-[4/5] w-full rounded-3xl" sizes="(min-width: 1024px) 40vw, 100vw" />
         </div>
@@ -36,20 +37,20 @@ export default function About() {
             ))}
           </div>
         </div>
-      </section>
+      </ScrollReveal>
 
-      <section className="mt-20 border-y border-line bg-white" aria-label={t(a.numbersTitle)}>
+      <ScrollReveal as="section" className="glass mt-20 border-x-0" aria-label={t(a.numbersTitle)}>
         <dl className="wrap grid grid-cols-2 lg:grid-cols-4">
           {([[String(regions.length), a.n1], [String(tours.length), a.n2], ['60+', a.n3], [avg.toFixed(1), a.n4]] as const).map(([v, l], i) => (
             <div key={i} className={`flex flex-col-reverse py-8 ${i ? 'border-l border-line pl-6 lg:pl-10' : ''} ${i === 2 ? 'border-l-0 lg:border-l' : ''} ${i >= 2 ? 'border-t border-line lg:border-t-0' : ''}`}>
               <dt className="mt-1 text-[13.5px] text-ink-3">{t(l)}</dt>
-              <dd className="font-serif text-[44px] leading-none text-teal">{v}</dd>
+              <dd className="font-serif text-[48px] leading-none text-teal"><CountUp value={v} /></dd>
             </div>
           ))}
         </dl>
-      </section>
+      </ScrollReveal>
 
-      <section className="wrap mt-20" aria-labelledby="tech-title">
+      <ScrollReveal as="section" className="wrap mt-20" aria-labelledby="tech-title">
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="eyebrow">Web Engineering</p>
@@ -57,7 +58,7 @@ export default function About() {
             <p className="mt-4 text-[15px] leading-relaxed text-ink-2">{t(a.techLead)}</p>
           </div>
           <div className="min-w-0 lg:col-span-8">
-            <div className="overflow-x-auto rounded-2xl border border-line bg-white">
+            <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
               <table className="w-full min-w-[620px] text-left text-[14px]">
                 <thead className="border-b border-line bg-sand-2/60 text-[11.5px] uppercase tracking-wider text-ink-3">
                   <tr>{[a.colApproach, a.colTools, a.colStrength, a.colLimit].map((c, i) => <th key={i} scope="col" className="px-4 py-3 font-semibold">{t(c)}</th>)}</tr>
@@ -81,16 +82,16 @@ export default function About() {
             <p className="mt-3 text-[13px] text-ink-3">{t(a.stackNote)}</p>
           </div>
         </div>
-      </section>
+      </ScrollReveal>
 
-      <section id="credits" className="wrap mt-20 scroll-mt-32" aria-labelledby="credits-title">
+      <ScrollReveal as="section" id="credits" className="wrap mt-20 scroll-mt-32" aria-labelledby="credits-title">
         <h2 id="credits-title" className="eyebrow-muted border-b border-line pb-2">{t(ui.footer.credits)} · Wikimedia Commons</h2>
         <ul className="mt-3 grid gap-x-8 gap-y-1.5 text-[12.5px] text-ink-3 sm:grid-cols-2 lg:grid-cols-3">
           {credits.map(([id, p]) => (
             <li key={id} className="truncate"><span className="font-mono text-ink-2">{id}</span> — <a href={p.page} target="_blank" rel="noreferrer" className="hover:text-teal hover:underline">{p.author}</a> · {p.license}</li>
           ))}
         </ul>
-      </section>
+      </ScrollReveal>
 
       <CrossLinks links={[
         { to: '/tours', eyebrow: ui.nav.tours, title: ui.pageTitle.tours },

@@ -7,6 +7,7 @@ import { regionById } from '../data/regions';
 import { gallery, type Theme } from '../data/gallery';
 import { photos } from '../data/photos';
 import Img from '../components/Img';
+import { Stagger, StaggerItem } from '../components/Motion';
 import { CrossLinks, PageHead } from '../components/Page';
 
 const THEMES: Theme[] = ['steppe', 'lakes', 'architecture', 'traditions'];
@@ -87,19 +88,19 @@ export default function Gallery() {
             <button key={th} type="button" onClick={() => setParams({ theme: th }, { replace: true })} aria-pressed={theme === th} className={`chip ${theme === th ? 'chip-on' : 'chip-off'}`}>{t(g[th])}</button>
           ))}
         </div>
-        <ul className="mt-8 columns-1 gap-4 sm:columns-2 lg:columns-3 [&>li]:mb-4">
+        <Stagger as="ul" key={theme} amount={0.02} className="mt-8 columns-1 gap-4 sm:columns-2 lg:columns-3 [&>li]:mb-4">
           {items.map((it, i) => (
-            <li key={it.photo} className="break-inside-avoid">
-              <button type="button" onClick={() => setOpen(i)} className="group relative block w-full overflow-hidden rounded-2xl bg-sand-3 text-left">
-                <Img id={it.photo} alt={t(it.caption)} className="w-full transition-transform duration-500 group-hover:scale-[1.03]" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 to-transparent p-4 pt-10 text-white opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
+            <StaggerItem as="li" key={it.photo} className="break-inside-avoid">
+              <button type="button" onClick={() => setOpen(i)} className="group relative block w-full overflow-hidden rounded-2xl border border-line bg-sand-3 text-left transition-[border-color,box-shadow] duration-300 hover:border-teal/40 hover:shadow-glow">
+                <Img id={it.photo} alt={t(it.caption)} className="w-full group-hover:scale-[1.06]" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/80 to-transparent p-4 pt-10 text-white opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
                   <span className="block font-serif text-[17px] leading-snug">{t(it.caption)}</span>
                   <span className="mt-0.5 block text-[12px] text-white/75">{t(regionById(it.region).name)} · {t(g[it.theme])}</span>
                 </span>
               </button>
-            </li>
+            </StaggerItem>
           ))}
-        </ul>
+        </Stagger>
       </div>
       <CrossLinks links={[
         { to: '/destinations', eyebrow: ui.nav.destinations, title: ui.pageTitle.destinations },

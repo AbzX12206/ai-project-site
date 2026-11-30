@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Check, CheckCircle2, Copy, Download, Trash2 } from 'lucide-react';
 import { fmt, kzt, useI18n, type Lang } from '../i18n';
 import { ui } from '../i18n/ui';
@@ -116,9 +117,9 @@ function Counter({ label, value, min, max, onChange, hint }: { label: string; va
     <div>
       <span className="label">{label}</span>
       <div className="flex items-center gap-2">
-        <button type="button" onClick={() => onChange(Math.max(min, value - 1))} disabled={value <= min} className="h-10 w-10 rounded-full border border-line-strong bg-white text-lg disabled:opacity-40" aria-label={`${label} −`}>−</button>
+        <button type="button" onClick={() => onChange(Math.max(min, value - 1))} disabled={value <= min} className="h-10 w-10 rounded-full border border-line-strong bg-surface text-lg disabled:opacity-40" aria-label={`${label} −`}>−</button>
         <output className="w-10 text-center font-serif text-[22px]" aria-live="polite">{value}</output>
-        <button type="button" onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max} className="h-10 w-10 rounded-full border border-line-strong bg-white text-lg disabled:opacity-40" aria-label={`${label} +`}>+</button>
+        <button type="button" onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max} className="h-10 w-10 rounded-full border border-line-strong bg-surface text-lg disabled:opacity-40" aria-label={`${label} +`}>+</button>
       </div>
       {hint && <p className="mt-1 text-[11.5px] text-ink-3">{hint}</p>}
     </div>
@@ -142,12 +143,12 @@ function Receipt({ b, onNew }: { b: BookingT; onNew: () => void }) {
     try { await navigator.clipboard.writeText(text); setCopied(true); window.setTimeout(() => setCopied(false), 1500); } catch { /* clipboard unavailable */ }
   };
   return (
-    <div className="fade-in mx-auto max-w-2xl">
-      <div className="overflow-hidden rounded-3xl border border-line bg-white">
-        <div className="bg-teal px-7 py-8 text-white sm:px-10">
-          <CheckCircle2 size={32} aria-hidden />
+    <motion.div initial={{ opacity: 0, y: 30, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 240, damping: 26 }} className="mx-auto max-w-2xl">
+      <div className="glass overflow-hidden rounded-3xl shadow-float">
+        <div className="relative overflow-hidden border-b border-line bg-[radial-gradient(120%_140%_at_0%_0%,rgba(20,184,166,0.35),rgba(20,184,166,0.06)_60%)] px-7 py-8 text-ink sm:px-10">
+          <CheckCircle2 size={32} className="text-teal-bright" aria-hidden />
           <h2 className="mt-3 font-serif text-[32px] font-medium leading-tight">{t(k.confirmed)}</h2>
-          <p className="mt-2 text-[14.5px] text-white/85">{t(k.confirmedLead)}</p>
+          <p className="mt-2 text-[14.5px] text-ink-2">{t(k.confirmedLead)}</p>
         </div>
         <div className="px-7 py-7 sm:px-10">
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-dashed border-line-strong pb-5">
@@ -173,7 +174,7 @@ function Receipt({ b, onNew }: { b: BookingT; onNew: () => void }) {
           <p className="mt-5 text-[12px] text-ink-3">{t(k.demo)}</p>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -295,10 +296,10 @@ export default function Booking() {
                   <legend className="sr-only">{t(k.step1)}</legend>
                   <div>
                     <span className="label">{t(k.kind)}</span>
-                    <div className="inline-flex rounded-full border border-line-strong bg-white p-1">
+                    <div className="inline-flex rounded-full border border-line-strong bg-surface p-1">
                       {(['tour', 'hotel'] as const).map((x) => (
                         <button key={x} type="button" aria-pressed={f.kind === x} onClick={() => setF((p) => ({ ...p, kind: x, itemId: '' }))}
-                          className={`rounded-full px-5 py-1.5 text-[13.5px] font-semibold ${f.kind === x ? 'bg-ink text-sand' : 'text-ink-2'}`}>
+                          className={`rounded-full px-5 py-1.5 text-[13.5px] font-semibold ${f.kind === x ? 'bg-teal text-night' : 'text-ink-2'}`}>
                           {x === 'tour' ? t(k.kindTour) : t(k.kindHotel)}
                         </button>
                       ))}
@@ -340,7 +341,7 @@ export default function Booking() {
               {step === 1 && (
                 <fieldset className="fade-in mt-8">
                   <legend className="label">{t(k.addons)}</legend>
-                  <div className="mt-2 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
+                  <div className="mt-2 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
                     {([['guide', k.guide, k.guideNote], ['transfer', k.transfer, k.transferNote], ['insurance', k.insurance, k.insuranceNote]] as const).map(([key, l, note]) => (
                       <label key={key} className="flex cursor-pointer items-center gap-4 px-5 py-4 has-[:focus-visible]:bg-teal-soft">
                         <input type="checkbox" checked={f[key]} onChange={(e) => up(key, e.target.checked)} className="h-5 w-5 rounded border-line-strong text-teal accent-teal" />
@@ -393,7 +394,7 @@ export default function Booking() {
             </div>
 
             <aside className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-line bg-white lg:sticky lg:top-32" aria-live="polite">
+              <div className="overflow-hidden rounded-2xl border border-line bg-surface lg:sticky lg:top-32" aria-live="polite">
                 {(tour || hotel) && <Img id={tour ? tour.photo : hotel!.photo} alt="" className="aspect-[16/8] w-full" sizes="420px" />}
                 <div className="p-6">
                   <h2 className="eyebrow-muted">{t(k.summary)}</h2>

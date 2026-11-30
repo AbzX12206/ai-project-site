@@ -6,6 +6,7 @@ import { regions, regionById } from '../data/regions';
 import { destById } from '../data/destinations';
 import { amenities, hotels, propertyTypes, type PropertyType } from '../data/hotels';
 import Img from '../components/Img';
+import { Stagger, StaggerItem } from '../components/Motion';
 import { CrossLinks, PageHead } from '../components/Page';
 
 const PRICE_STEPS = [20000, 30000, 40000, 50000, 60000, 70000];
@@ -73,12 +74,12 @@ export default function Hotels() {
           {list.length === 0 ? (
             <p className="mt-4 rounded-2xl border border-dashed border-line-strong p-10 text-center text-ink-3">{t(ui.nothing)}</p>
           ) : (
-            <ul className="mt-4 grid gap-5 sm:grid-cols-2">
+            <Stagger as="ul" key={`${region}-${type}-${stars}-${max}`} amount={0.02} className="mt-4 grid gap-5 sm:grid-cols-2">
               {list.map((h) => (
-                <li key={h.id} className="card flex flex-col overflow-hidden">
-                  <div className="relative">
-                    <Img id={h.photo} alt={t(h.name)} className="aspect-[16/10] w-full" sizes="(min-width: 1024px) 30vw, 100vw" />
-                    <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-0.5 text-[11.5px] font-semibold">{t(propertyTypes.find((p) => p.id === h.type)!.label)}</span>
+                <StaggerItem as="li" key={h.id} className="card card-hover group flex flex-col overflow-hidden">
+                  <div className="relative overflow-hidden">
+                    <Img id={h.photo} alt={t(h.name)} className="aspect-[16/10] w-full group-hover:scale-[1.06]" sizes="(min-width: 1024px) 30vw, 100vw" />
+                    <span className="absolute left-3 top-3 rounded-full bg-night/60 px-2.5 py-0.5 text-[11.5px] font-semibold text-white backdrop-blur-md">{t(propertyTypes.find((p) => p.id === h.type)!.label)}</span>
                   </div>
                   <div className="flex flex-1 flex-col p-5">
                     <div className="flex items-start justify-between gap-3">
@@ -89,7 +90,7 @@ export default function Hotels() {
                         <h2 className="mt-1 font-serif text-[21px] font-medium leading-snug">{t(h.name)}</h2>
                         <p className="mt-0.5 flex items-center gap-1 text-[13px] text-ink-3"><MapPin size={13} aria-hidden /> {t(h.place)} · {t(regionById(h.region).name)}</p>
                       </div>
-                      <div className="shrink-0 rounded-lg bg-teal px-2 py-1 text-center text-white" title={t(hh.guestRating)}>
+                      <div className="shrink-0 rounded-lg bg-teal px-2 py-1 text-center text-night" title={t(hh.guestRating)}>
                         <div className="text-[15px] font-bold leading-none">{h.rating.toFixed(1)}</div>
                         <div className="mt-0.5 text-[9.5px] opacity-80">{h.reviews}</div>
                       </div>
@@ -106,9 +107,9 @@ export default function Hotels() {
                       <Link to={`/booking?hotel=${h.id}`} className="btn-teal btn-sm">{t(hh.reserve)}</Link>
                     </div>
                   </div>
-                </li>
+                </StaggerItem>
               ))}
-            </ul>
+            </Stagger>
           )}
           <p className="mt-6 text-[12px] text-ink-3">{t(hh.note)}</p>
         </div>
