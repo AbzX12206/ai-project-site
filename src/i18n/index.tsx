@@ -9,7 +9,7 @@ type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (s: L) => string };
 const I18nContext = createContext<Ctx | null>(null);
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = usePersistentState<Lang>('qazai.lang', 'kz', (v): v is Lang => v === 'kz' || v === 'ru');
+  const [lang, setLang] = usePersistentState<Lang>('tk.lang', 'kz', (v): v is Lang => v === 'kz' || v === 'ru');
   useEffect(() => {
     document.documentElement.lang = lang === 'kz' ? 'kk' : 'ru';
   }, [lang]);
@@ -23,3 +23,14 @@ export function useI18n() {
   if (!ctx) throw new Error('useI18n must be used inside I18nProvider');
   return ctx;
 }
+
+/** Replace {placeholders} in a translated template. */
+export function fmt(template: string, vars: Record<string, string | number>) {
+  return template.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? `{${k}}`));
+}
+
+/** KZT formatting with thin-space grouping. */
+export const kzt = (n: number) => `${Math.round(n).toLocaleString('ru-RU')} ₸`;
+
+/** "from N ₸": RU «от 145 000 ₸», KZ «145 000 ₸ бастап». */
+export const priceFrom = (n: number, lang: Lang) => (lang === 'kz' ? `${kzt(n)} бастап` : `от ${kzt(n)}`);

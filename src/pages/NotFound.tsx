@@ -7,11 +7,11 @@ export default function NotFound() {
   const { t } = useI18n();
   useTitle(t(ui.notFoundTitle));
   return (
-    <div className="wrap py-28">
-      <div className="font-mono text-[12px] text-accent">404 /</div>
-      <h1 className="display mt-3 text-[40px] sm:text-[56px]">{t(ui.notFoundTitle)}</h1>
-      <p className="mt-5 max-w-lg text-[15px] text-ink-2">{t(ui.notFoundLead)}</p>
-      <Link to="/" className="btn-solid mt-8">{t(ui.backHome)}</Link>
+    <div className="wrap py-28 text-center">
+      <p className="eyebrow">404</p>
+      <h1 className="display mt-3 text-[44px] sm:text-[60px]">{t(ui.notFoundTitle)}</h1>
+      <p className="mx-auto mt-4 max-w-md text-ink-2">{t(ui.notFoundLead)}</p>
+      <Link to="/" className="btn-teal mt-8">{t(ui.homeLink)}</Link>
     </div>
   );
 }

@@ -3,5 +3,5 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  build: { target: 'es2020', sourcemap: false, chunkSizeWarningLimit: 800 },
+  build: { target: 'es2020', chunkSizeWarningLimit: 900 },
 });

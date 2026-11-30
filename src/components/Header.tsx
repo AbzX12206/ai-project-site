@@ -1,112 +1,124 @@
 import { useEffect, useState } from 'react';
-import { NavLink, Link, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { CalendarCheck, Menu, Scale, X } from 'lucide-react';
 import { useI18n, type Lang } from '../i18n';
 import { ui } from '../i18n/ui';
-import { pages } from '../routes';
-import { BrandLockup } from './Brand';
+import { nav } from '../routes';
+import { useSession } from '../state/session';
+import { Lockup } from './Brand';
+import { EASE } from './Motion';
 
-export function LangSwitch() {
+export function LangToggle() {
   const { lang, setLang, t } = useI18n();
   return (
-    <div className="seg" role="group" aria-label={t(ui.langLabel)}>
+    <div className="relative inline-flex rounded-full border border-line-strong bg-white/[0.04] p-0.5" role="group" aria-label={t(ui.langLabel)}>
       {(['kz', 'ru'] as Lang[]).map((l) => (
-        <button
-          key={l}
-          type="button"
-          onClick={() => setLang(l)}
-          aria-pressed={lang === l}
-          className={`seg-btn ${lang === l ? 'bg-ink text-canvas' : 'text-ink-3 hover:text-ink'}`}
-        >
-          {l.toUpperCase()}
+        <button key={l} type="button" onClick={() => setLang(l)} aria-pressed={lang === l}
+          className={`relative rounded-full px-3 py-1 text-[12px] font-bold tracking-wider transition-colors ${lang === l ? 'text-night' : 'text-ink-2 hover:text-ink'}`}>
+          {lang === l && <motion.span layoutId="lang-pill" className="absolute inset-0 rounded-full bg-teal" transition={{ type: 'spring', stiffness: 500, damping: 35 }} />}
+          <span className="relative">{l.toUpperCase()}</span>
         </button>
       ))}
     </div>
   );
 }
 
-export function StatusDot({ className = '' }: { className?: string }) {
+function Badges({ className = '' }: { className?: string }) {
   const { t } = useI18n();
+  const { compare, bookings } = useSession();
+  const pill = 'inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-white/[0.04] px-2.5 py-1 text-[12px] font-semibold text-ink-2 transition-colors hover:border-teal/60 hover:text-ink';
   return (
-    <span className={`inline-flex items-center gap-2 whitespace-nowrap font-mono text-[11px] text-ink-3 ${className}`}>
-      <span className="h-1.5 w-1.5 bg-accent" aria-hidden />
-      {t(ui.status)}
-    </span>
+    <div className={`flex items-center gap-1.5 ${className}`}>
+      <Link to="/tours?compare=1" className={pill} title={t(ui.compareBadge)}>
+        <Scale size={14} aria-hidden /> <span className="sr-only sm:not-sr-only">{t(ui.compareBadge)}</span>
+        <motion.span key={compare.length} initial={{ scale: 1.5 }} animate={{ scale: 1 }} className={`min-w-[18px] rounded-full px-1.5 text-center text-[11px] ${compare.length ? 'bg-teal text-night' : 'bg-white/[0.06] text-ink-3'}`}>{compare.length}</motion.span>
+      </Link>
+      <Link to="/booking#my-bookings" className={pill} title={t(ui.bookingsBadge)}>
+        <CalendarCheck size={14} aria-hidden /> <span className="sr-only sm:not-sr-only">{t(ui.bookingsBadge)}</span>
+        <motion.span key={bookings.length} initial={{ scale: 1.5 }} animate={{ scale: 1 }} className={`min-w-[18px] rounded-full px-1.5 text-center text-[11px] ${bookings.length ? 'bg-ochre text-night' : 'bg-white/[0.06] text-ink-3'}`}>{bookings.length}</motion.span>
+      </Link>
+    </div>
   );
 }
-
-const linkCls = ({ isActive }: { isActive: boolean }) =>
-  `relative whitespace-nowrap px-3 py-2 text-[13px] transition-colors ${isActive ? 'text-ink font-semibold' : 'text-ink-2 hover:text-ink'}`;
 
 export default function Header() {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 12);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
+  useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    const k = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', k);
+    document.body.style.overflow = 'hidden';
+    return () => { window.removeEventListener('keydown', k); document.body.style.overflow = ''; };
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/90 bg-canvas/95 backdrop-blur">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:bg-ink focus:px-3 focus:py-2 focus:text-canvas">
-        {t(ui.skipToContent)}
-      </a>
-      <div className="wrap flex h-14 items-center gap-6">
-        <Link to="/" className="shrink-0" aria-label="QazAI Ops">
-          <BrandLockup />
-        </Link>
-
-        <nav className="hidden h-full items-center lg:flex" aria-label="Primary">
-          <NavLink to="/" end className={linkCls}>
-            {({ isActive }) => (<>{t(ui.navShort.overview)}{isActive && <span className="absolute inset-x-3 -bottom-[11px] h-[2px] bg-accent" />}</>)}
-          </NavLink>
-          {pages.map((p) => (
-            <NavLink key={p.key} to={p.path} className={linkCls}>
-              {({ isActive }) => (<>{t(p.short)}{isActive && <span className="absolute inset-x-3 -bottom-[11px] h-[2px] bg-accent" />}</>)}
-            </NavLink>
-          ))}
-        </nav>
-
-        <div className="ml-auto flex items-center gap-4">
-          <StatusDot className="hidden xl:inline-flex" />
-          <LangSwitch />
-          <button
-            type="button"
-            className="inline-flex h-8 w-8 items-center justify-center border border-rule-strong text-ink lg:hidden"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            aria-label={open ? t(ui.closeMenu) : t(ui.menu)}
-          >
-            {open ? <X size={16} /> : <Menu size={16} />}
+    <header className={`sticky top-0 z-40 border-b backdrop-blur-xl transition-[background-color,border-color] duration-300 ${scrolled || pathname !== '/' ? 'border-line bg-sand/70' : 'border-transparent bg-gradient-to-b from-night/70 to-transparent'}`}>
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded focus:bg-teal focus:px-3 focus:py-2 focus:text-night">{t(ui.skip)}</a>
+      <div className="wrap flex h-16 items-center gap-4">
+        <Link to="/" className="shrink-0" aria-label="TRAVEL KAZAKHSTAN"><Lockup /></Link>
+        <div className="ml-auto flex items-center gap-2.5">
+          <Badges className="hidden md:flex" />
+          <LangToggle />
+          <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? t(ui.closeMenu) : t(ui.menu)}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line-strong bg-white/[0.04] text-ink lg:hidden">
+            {open ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </div>
-
-      {open && (
-        <nav id="mobile-nav" className="fade-in border-t border-rule bg-canvas lg:hidden" aria-label="Mobile">
-          <ul className="wrap py-2">
-            <li>
-              <NavLink to="/" end className={({ isActive }) => `flex items-baseline gap-4 border-b border-rule py-3.5 text-[15px] ${isActive ? 'font-semibold text-accent' : 'text-ink'}`}>
-                <span className="w-6 font-mono text-[11px] text-ink-4">00</span>
-                {t(ui.nav.overview)}
+      <nav className="hidden lg:block" aria-label="Primary">
+        <ul className="wrap flex h-12 items-center justify-between pb-2">
+          {nav.map((n) => (
+            <li key={n.path}>
+              <NavLink to={n.path} end={n.path === '/'}
+                className={({ isActive }) => `relative block whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13.5px] font-medium transition-colors ${isActive ? 'text-night' : 'text-ink-2 hover:text-ink'}`}>
+                {({ isActive }) => (
+                  <>
+                    {isActive && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-teal shadow-[0_6px_24px_-8px_rgba(20,184,166,0.8)]" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+                    <span className="relative">{t(n.label)}</span>
+                  </>
+                )}
               </NavLink>
             </li>
-            {pages.map((p) => (
-              <li key={p.key}>
-                <NavLink to={p.path} className={({ isActive }) => `flex items-baseline gap-4 border-b border-rule py-3.5 text-[15px] ${isActive ? 'font-semibold text-accent' : 'text-ink'}`}>
-                  <span className="w-6 font-mono text-[11px] text-ink-4">{p.index}</span>
-                  {t(p.name)}
-                </NavLink>
-              </li>
-            ))}
-            <li className="py-4"><StatusDot /></li>
-          </ul>
-        </nav>
+          ))}
+        </ul>
+      </nav>
+
+      {/* Portal: the header's backdrop-filter would otherwise become the containing block for this fixed panel */}
+      {createPortal(
+        <AnimatePresence>
+          {open && (
+            <motion.div id="mobile-nav" key="mnav" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}
+              className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto border-t border-line bg-sand/95 backdrop-blur-xl lg:hidden">
+              <nav className="wrap py-4" aria-label="Mobile">
+                <Badges className="mb-4 md:hidden" />
+                <motion.ul initial="h" animate="s" variants={{ h: {}, s: { transition: { staggerChildren: 0.035 } } }}>
+                  {nav.map((n, i) => (
+                    <motion.li key={n.path} variants={{ h: { opacity: 0, x: -16 }, s: { opacity: 1, x: 0, transition: { ease: EASE, duration: 0.35 } } }}>
+                      <NavLink to={n.path} end={n.path === '/'}
+                        className={({ isActive }) => `flex items-baseline gap-4 border-b border-line py-3.5 font-serif text-[22px] ${isActive ? 'text-teal' : 'text-ink'}`}>
+                        <span className="w-6 font-sans text-[11px] font-semibold text-ink-4">{String(i + 1).padStart(2, '0')}</span>
+                        {t(n.label)}
+                      </NavLink>
+                    </motion.li>
+                  ))}
+                </motion.ul>
+              </nav>
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body,
       )}
     </header>
   );
