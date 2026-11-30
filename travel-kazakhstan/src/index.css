@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-sand text-ink font-sans leading-[1.6]; overflow-x: hidden; }
+  ::selection { @apply bg-teal-soft text-ink; }
+  :focus-visible { @apply outline-none ring-2 ring-teal ring-offset-2 ring-offset-sand; }
+  h1, h2, h3 { text-wrap: balance; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-10; }
+  .eyebrow { @apply text-[11.5px] font-semibold uppercase tracking-[0.16em] text-ochre-deep; }
+  .eyebrow-muted { @apply text-[11.5px] font-semibold uppercase tracking-[0.14em] text-ink-3; }
+  .display { @apply font-serif font-medium tracking-display text-ink; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-teal { @apply btn bg-teal text-white hover:bg-teal-deep; }
+  .btn-ochre { @apply btn bg-ochre text-white hover:bg-ochre-deep; }
+  .btn-ghost { @apply btn border border-line-strong bg-white/70 text-ink hover:border-ink; }
+  .btn-sm { @apply px-3.5 py-1.5 text-[12.5px]; }
+  .card { @apply rounded-2xl border border-line bg-white; }
+  .label { @apply mb-1.5 block text-[12.5px] font-semibold text-ink-2; }
+  .input { @apply w-full rounded-xl border border-line-strong bg-white px-3.5 py-2.5 text-[14px] text-ink placeholder:text-ink-4 focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/20; }
+  .input-err { @apply border-rose focus:border-rose focus:ring-rose/20; }
+  .err { @apply mt-1 text-[12px] font-medium text-rose; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors; }
+  .chip-on { @apply border-teal bg-teal text-white; }
+  .chip-off { @apply border-line-strong bg-white text-ink-2 hover:border-ink-3; }
+  .tag { @apply inline-flex items-center rounded-full bg-sand-2 px-2.5 py-0.5 text-[11.5px] font-medium text-ink-2; }
+  .hairline { @apply border-line; }
+  .link { @apply font-semibold text-teal underline decoration-teal/30 underline-offset-4 hover:decoration-teal; }
+}
+
+@keyframes fade-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.fade-in { animation: fade-in 0.25s ease-out; }
+@keyframes drawer-in { from { transform: translateX(100%); } to { transform: none; } }
+.drawer-in { animation: drawer-in 0.25s cubic-bezier(.2,.7,.2,1); }
+@keyframes pulse-ring { 0% { r: 4; opacity: .7; } 100% { r: 13; opacity: 0; } }
+.pin-pulse { animation: pulse-ring 1.8s ease-out infinite; }
+input[type='range'] { accent-color: #0E5A58; }

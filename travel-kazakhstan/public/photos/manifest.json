@@ -1,0 +1,226 @@
+{
+ "kolsai": {
+  "w": 1600,
+  "h": 928,
+  "author": "Marat Rysbekov",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:01_Нижнее_озеро_Кольсай_(на_высоте_1818_метров_над_уровнем_моря).jpg",
+  "file": "File:01_Нижнее_озеро_Кольсай_(на_высоте_1818_метров_над_уровнем_моря).jpg"
+ },
+ "kaindy": {
+  "w": 1600,
+  "h": 1064,
+  "author": "Anna Powaska",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3ALake_Kaindy%2C_Kazakhstan.jpg",
+  "file": "File:Lake_Kaindy,_Kazakhstan.jpg"
+ },
+ "bozzhyra": {
+  "w": 1600,
+  "h": 1067,
+  "file": "File:Bozzhyra_Valley_in_Karakiya,_Mangystau,_Kazakhstan_(May_2024).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3ABozzhyra_Valley_in_Karakiya%2C_Mangystau%2C_Kazakhstan_%28May_2024%29.jpg",
+  "author": "Sergio Agostinelli",
+  "license": "CC BY 2.0"
+ },
+ "sherkala": {
+  "w": 1600,
+  "h": 1067,
+  "file": "File:Sherqala.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3ASherqala.jpg",
+  "author": "Ashina",
+  "license": "CC BY-SA 3.0"
+ },
+ "charyn": {
+  "w": 1600,
+  "h": 1026,
+  "file": "File:Charyn_Canyon,_Kazakhstan_03.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3ACharyn_Canyon%2C_Kazakhstan_03.jpg",
+  "author": "Bgag",
+  "license": "CC0"
+ },
+ "baiterek": {
+  "w": 1600,
+  "h": 1200,
+  "file": "File:Night_at_Esil_District,_Astana_(P1190721).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3ANight_at_Esil_District%2C_Astana_%28P1190721%29.jpg",
+  "author": "Matti Blume",
+  "license": "CC BY-SA 4.0"
+ },
+ "expo": {
+  "w": 1600,
+  "h": 900,
+  "file": "File:Storm_over_Astana_1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3AStorm_over_Astana_1.jpg",
+  "author": "Vadimure",
+  "license": "CC BY-SA 4.0"
+ },
+ "burabay": {
+  "w": 1600,
+  "h": 1063,
+  "file": "File:Жумбактас_и_Окжетпес.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3A%D0%96%D1%83%D0%BC%D0%B1%D0%B0%D0%BA%D1%82%D0%B0%D1%81_%D0%B8_%D0%9E%D0%BA%D0%B6%D0%B5%D1%82%D0%BF%D0%B5%D1%81.jpg",
+  "author": "Dots foto",
+  "license": "CC BY-SA 4.0"
+ },
+ "zerendi": {
+  "w": 1600,
+  "h": 831,
+  "file": "File:Полуостов_\"Зеленый_мыс\".jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3A%D0%9F%D0%BE%D0%BB%D1%83%D0%BE%D1%81%D1%82%D0%BE%D0%B2_%22%D0%97%D0%B5%D0%BB%D0%B5%D0%BD%D1%8B%D0%B9_%D0%BC%D1%8B%D1%81%22.jpg",
+  "author": "Zerenda Anvolaru",
+  "license": "CC BY-SA 4.0"
+ },
+ "yasawi": {
+  "w": 1600,
+  "h": 1023,
+  "file": "File:Mausoleum_of_Khoja_Ahmed_Yasawi_in_Hazrat-e_Turkestan,_Kazakhstan.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3AMausoleum_of_Khoja_Ahmed_Yasawi_in_Hazrat-e_Turkestan%2C_Kazakhstan.jpg",
+  "author": "Petar Milošević",
+  "license": "CC BY-SA 4.0"
+ },
+ "katon": {
+  "w": 1600,
+  "h": 1067,
+  "file": "File:Flora_of_the_Kazakhstani_Altai._Katon-Karagay,_East_Kazakhstan_Region.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3AFlora_of_the_Kazakhstani_Altai._Katon-Karagay%2C_East_Kazakhstan_Region.jpg",
+  "author": "Rayrayokocha",
+  "license": "CC BY 4.0"
+ },
+ "rakhmanov": {
+  "w": 1600,
+  "h": 900,
+  "file": "File:Rakhmanovskie_Klyuchi.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3ARakhmanovskie_Klyuchi.jpg",
+  "author": "Picasso.dm",
+  "license": "CC BY-SA 4.0"
+ },
+ "altynemel": {
+  "w": 1600,
+  "h": 1200,
+  "file": "File:Altyn_Emel_2020_4.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3AAltyn_Emel_2020_4.jpg",
+  "author": "Sane4o",
+  "license": "CC BY-SA 4.0"
+ },
+ "jungar": {
+  "w": 1600,
+  "h": 900,
+  "file": "File:Zhambyl_Glacier_(Dzungarian_Alatau).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3AZhambyl_Glacier_%28Dzungarian_Alatau%29.jpg",
+  "author": "On The Hidden Mountain",
+  "license": "CC0"
+ },
+ "baikonur": {
+  "w": 1600,
+  "h": 993,
+  "file": "File:A_Soyuz_rocket_launches_to_the_ISS_with_Expedition_73_crew_members_on_April_8,_2025,_at_the_Baikonur_Cosmodrome.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3AA_Soyuz_rocket_launches_to_the_ISS_with_Expedition_73_crew_members_on_April_8%2C_2025%2C_at_the_Baikonur_Cosmodrome.jpg",
+  "author": "NASA/Joel Kowsky",
+  "license": "Public domain"
+ },
+ "ulytau": {
+  "w": 1600,
+  "h": 1067,
+  "file": "File:Жошы_хан_кесенесі.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3A%D0%96%D0%BE%D1%88%D1%8B_%D1%85%D0%B0%D0%BD_%D0%BA%D0%B5%D1%81%D0%B5%D0%BD%D0%B5%D1%81%D1%96.jpg",
+  "author": "Ulytau muzei",
+  "license": "CC BY-SA 4.0"
+ },
+ "tamgaly": {
+  "w": 1600,
+  "h": 1067,
+  "file": "File:Petroglyphs_in_Tamgaly,_Kazakhstan_01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3APetroglyphs_in_Tamgaly%2C_Kazakhstan_01.jpg",
+  "author": "Ninaras",
+  "license": "CC BY-SA 4.0"
+ },
+ "beketata": {
+  "w": 1600,
+  "h": 1068,
+  "file": "File:Beket-Ata_(Oglandy).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3ABeket-Ata_%28Oglandy%29.jpg",
+  "author": "Yakov Fedorov",
+  "license": "CC BY-SA 4.0"
+ },
+ "aktolagay": {
+  "w": 1600,
+  "h": 1067,
+  "file": "File:Фигуры_Актолагай.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3A%D0%A4%D0%B8%D0%B3%D1%83%D1%80%D1%8B_%D0%90%D0%BA%D1%82%D0%BE%D0%BB%D0%B0%D0%B3%D0%B0%D0%B9.jpg",
+  "author": "PuzatikVu",
+  "license": "CC BY-SA 4.0"
+ },
+ "aishabibi": {
+  "w": 1600,
+  "h": 1200,
+  "file": "File:Aisha_Bibi_mausoleum_front_02.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3AAisha_Bibi_mausoleum_front_02.jpg",
+  "author": "Дмитрий Кошелев",
+  "license": "CC BY-SA 4.0"
+ },
+ "khanshatyr": {
+  "w": 1600,
+  "h": 1067,
+  "file": "File:Khan_Shatyr.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3AKhan_Shatyr.jpg",
+  "author": "Quarot",
+  "license": "CC0"
+ },
+ "bigalmaty": {
+  "w": 1600,
+  "h": 1200,
+  "file": "File:Lake_in_Almaty.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3ALake_in_Almaty.jpg",
+  "author": "Oksana kryvda",
+  "license": "CC BY-SA 4.0"
+ },
+ "yurt": {
+  "w": 1600,
+  "h": 1200,
+  "file": "File:Yurt_at_the_Foot_of_the_Cliffs,_Aktobe_Region,_Kazakhstan.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3AYurt_at_the_Foot_of_the_Cliffs%2C_Aktobe_Region%2C_Kazakhstan.jpg",
+  "author": "Danatleg122",
+  "license": "CC BY 4.0"
+ },
+ "khludov": {
+  "w": 1600,
+  "h": 1108,
+  "file": "File:Nikolay_Khludov_—_Interior_of_a_Kazakh_Yurt_(1914).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3ANikolay_Khludov_%E2%80%94_Interior_of_a_Kazakh_Yurt_%281914%29.jpg",
+  "author": "Nikolay Khludov",
+  "license": "Public domain"
+ },
+ "zenkov": {
+  "w": 1600,
+  "h": 1263,
+  "file": "File:Ascension_Cathedral,_Almaty_KZ.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File%3AAscension_Cathedral%2C_Almaty_KZ.JPG",
+  "author": "Stomac",
+  "license": "CC BY 3.0"
+ },
+ "medeu": {
+  "w": 1600,
+  "h": 1200,
+  "file": "File:Mountains_in_the_vicinity_of_Medeu.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3AMountains_in_the_vicinity_of_Medeu.jpg",
+  "author": "Naironic1",
+  "license": "CC BY-SA 4.0"
+ },
+ "hero": {
+  "w": 1600,
+  "h": 984,
+  "file": "File:Charyn_Canyon,_Kazakhstan_04.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3ACharyn_Canyon%2C_Kazakhstan_04.jpg",
+  "author": "Bgag",
+  "license": "CC0"
+ },
+ "astana": {
+  "w": 1600,
+  "h": 1067,
+  "file": "File:210719_View_from_Palace_of_Peace_and_Reconciliation_to_Skyline.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3A210719_View_from_Palace_of_Peace_and_Reconciliation_to_Skyline.jpg",
+  "author": "Jjm2311",
+  "license": "CC BY-SA 4.0"
+ }
+}
