@@ -67,9 +67,9 @@ No environment variables are needed.
 - destination pins are placed at their real coordinates.
 
 ## Photos
-`public/photos/` holds 28 Wikimedia Commons images (CC BY-SA / CC BY / CC0 / public domain), resized to 1600 px and 800 px.
+`public/photos/` holds 29 Wikimedia Commons images (CC BY-SA / CC BY / CC0 / public domain), resized to 1600 px and 800 px.
 - Every photo was checked by eye against its landmark.
 - Authors and licences are in `public/photos/manifest.json`, shown on every image and listed on `/about#credits`.
 - `src/data/photos.ts` is regenerated with `python3 scripts/gen-photos.py`.
 - If an image fails to load, `<Img>` falls back to an inline SVG landscape, so no broken-image icon can appear.
-- Torysh (Valley of Balls) has no usable Commons photo, so it shows that placeholder on purpose.
+- Torysh (Valley of Balls) has no photo on Commons, so it uses an **illustrative** photo of the same kind of stone concretions near Bozzhyra (Mangystau). The destination panel labels it as such.

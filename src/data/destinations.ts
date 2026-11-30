@@ -17,6 +17,8 @@ export type Destination = {
   level: Level;
   tips: L[];
   photo: string;
+  /** Shown when the photo depicts a similar nearby landscape rather than the site itself. */
+  photoNote?: L;
   featured?: boolean;
 };
 
@@ -65,6 +67,7 @@ export const destinations: Destination[] = [
   },
   {
     id: 'torysh', region: 'mangystau', category: 'nature', level: 'easy', photo: 'torysh', coords: [44.31, 51.86],
+    photoNote: { kz: 'Иллюстрациялық фото: Маңғыстаудағы осындай тас конкрециялар (Бозжыра маңы)', ru: 'Иллюстративное фото: такие же каменные конкреции в Мангистау (окрестности Бозжыры)' },
     name: { kz: 'Торыш — шар тастар аңғары', ru: 'Торыш — долина шаров' },
     tagline: { kz: 'Табиғат жасаған тас шарлар', ru: 'Каменные шары, созданные природой' },
     description: {

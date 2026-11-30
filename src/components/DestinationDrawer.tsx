@@ -29,6 +29,7 @@ export default function DestinationDrawer({ d, onClose }: { d: Destination; onCl
         </div>
         <h2 className="display mt-3 text-[34px] leading-[1.1]">{t(d.name)}</h2>
         <p className="mt-1 font-serif text-[18px] italic text-ink-2">{t(d.tagline)}</p>
+        {d.photoNote && <p className="mt-3 inline-flex rounded-lg border border-ochre/30 bg-ochre-soft px-2.5 py-1 text-[12px] text-ochre-deep">{t(d.photoNote)}</p>}
         <p className="mt-5 text-[15px] leading-[1.7] text-ink-2">{t(d.description)}</p>
 
         <dl className="mt-7 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3">

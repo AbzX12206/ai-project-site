@@ -1,5 +1,5 @@
 /* TRAVEL KAZAKHSTAN offline cache: network-first navigations, cache-first static assets and photos. */
-const CACHE = 'travel-kz-v2';
+const CACHE = 'travel-kz-v3';
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['/', '/index.html', '/favicon.svg'])).then(() => self.skipWaiting()));
 });
